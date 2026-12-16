@@ -203,6 +203,8 @@ module "lxc" {
 | `password` | `string` | n/a | Root password |
 | `unprivileged` | `bool` | `true` | Use unprivileged container |
 | `memory` | `number` | `768` | Memory in MB |
+| `cores` | `number` | `null` | CPU cores (`null`: no limit) |
+| `swap` | `number` | `null` | Swap in MB (`null`: Proxmox default) |
 | `start` | `bool` | `true` | Start after creation |
 | `rootfs_storage` | `string` | `"local-lvm"` | Root filesystem storage |
 | `rootfs_size` | `string` | `"4G"` | Root filesystem size |
@@ -213,6 +215,7 @@ module "lxc" {
 | `tags` | `string` | `"tf-managed"` | Container tags |
 | `ssh_public_keys` | `string` | `""` | SSH public keys |
 | `nesting` | `bool` | `true` | Enable nesting |
+| `features_keyctl` | `bool` | `false` | Enable keyctl (needed for Docker in unprivileged containers) |
 
 ### Outputs
 

@@ -10,12 +10,16 @@ resource "proxmox_lxc" "lxc-container" {
   unprivileged = var.unprivileged
 
   memory = var.memory
+  cores  = var.cores
+  swap   = var.swap
   start  = var.start
 
   features {
     nesting = var.nesting
-    mount = var.features_mount
-    fuse = var.features_fuse
+    mount   = var.features_mount
+    fuse    = var.features_fuse
+    # null when disabled, so existing containers are not changed
+    keyctl = var.features_keyctl ? true : null
   }
 
   ssh_public_keys = var.ssh_public_keys

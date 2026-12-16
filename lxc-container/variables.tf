@@ -107,3 +107,20 @@ variable "features_fuse" {
   type        = bool
   default     = false
 }
+variable "features_keyctl" {
+  description = "Enable keyctl feature (required for Docker in unprivileged containers)"
+  type        = bool
+  default     = false
+}
+
+variable "cores" {
+  description = "Number of CPU cores (null: no limit)"
+  type        = number
+  default     = null
+}
+
+variable "swap" {
+  description = "Swap in MB (null: Proxmox default)"
+  type        = number
+  default     = null
+}
