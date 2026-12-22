@@ -106,6 +106,17 @@ variable "ipconfig0" {
   type        = string
 }
 
+variable "ipconfig0s" {
+  description = "Optional per-VM IP configurations, ordered by creation index."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = length(var.ipconfig0s) == 0 || length(var.ipconfig0s) == var.vm_count
+    error_message = "ipconfig0s must be empty or contain one IP configuration for each VM."
+  }
+}
+
 variable "skip_ipv6" {
   description = "Skip IPv6 configuration."
   type        = bool

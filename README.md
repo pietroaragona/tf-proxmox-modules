@@ -25,6 +25,7 @@ Path: `./virtual-machine`
 
 - clone-based VM creation from an existing Proxmox template
 - cloud-init support
+- optional per-VM cloud-init network configurations for multi-VM deployments
 - configurable CPU, memory, network and disk settings
 - static management of:
 	- `scsi0` for the main VM disk
@@ -126,6 +127,7 @@ extra_disk_emulatessd = true
 | `cipassword` | `string` | n/a | Cloud-init password |
 | `ssh_keys` | `string` | n/a | SSH public keys for cloud-init |
 | `ipconfig0` | `string` | n/a | Cloud-init network configuration |
+| `ipconfig0s` | `list(string)` | `[]` | Optional per-VM network configurations, ordered by creation index; when empty, `ipconfig0` is used for every VM |
 | `tags` | `string` | `"tf-managed"` | VM tags |
 | `vm_state` | `string` | `"started"` | Desired VM state |
 | `agent` | `number` | `1` | Enable QEMU guest agent |

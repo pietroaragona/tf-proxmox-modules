@@ -22,7 +22,7 @@ resource "proxmox_vm_qemu" "vm" {
   ciuser     = var.ciuser
   cipassword = var.cipassword
   ciupgrade  = var.ciupgrade
-  ipconfig0  = var.ipconfig0
+  ipconfig0  = length(var.ipconfig0s) > 0 ? var.ipconfig0s[count.index] : var.ipconfig0
   skip_ipv6  = var.skip_ipv6
 
   cpu {
